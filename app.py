@@ -118,6 +118,13 @@ def login():
             # CADASTRO DE NOVO USUÁRIO
             nome = request.form.get("nome", email.split('@')[0])
             
+            # ===========================================
+            # 🔒 REGRA SECRETA: SÓ EMAIL @stampway.com.br
+            # ===========================================
+            if not email.endswith("@stampway.com.br"):
+                con.close()
+                return render_template("login.html", erro="Email inválido!")
+            
             # Verifica se email já existe
             cur.execute("SELECT email FROM usuarios WHERE email = %s", (email,))
             if cur.fetchone():
