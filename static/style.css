@@ -1,0 +1,308 @@
+:root {
+    --stamp-orange: #F28A1E;
+    --stamp-dark: #3A3A3A;
+    --stamp-light: #F2F2F2;
+}
+
+/* =========================================== */
+/* CABEÇALHO - LOGO ORIGINAL */
+/* =========================================== */
+
+.header-stampway {
+    background-color: var(--stamp-dark);
+    box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+    border-bottom: 3px solid var(--stamp-orange);
+}
+
+.header-logo {
+    height: 45px;
+    width: auto;
+    display: block;
+    transition: transform 0.3s ease;
+}
+
+.header-logo:hover {
+    transform: scale(1.05);
+}
+
+/* =========================================== */
+/* BOTÕES PRINCIPAIS */
+/* =========================================== */
+
+.btn-stampway {
+    background-color: var(--stamp-orange);
+    color: white;
+    font-weight: 700;
+    border: none;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 10px rgba(242, 138, 30, 0.3);
+}
+
+.btn-stampway:hover {
+    background-color: #d97706;
+    color: white;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 15px rgba(242, 138, 30, 0.4);
+}
+
+.btn-edit {
+    background-color: var(--stamp-dark) !important;
+    border-color: var(--stamp-dark) !important;
+    color: white !important;
+    font-weight: 700;
+    transition: all 0.3s ease;
+}
+
+.btn-edit:hover {
+    background-color: #2c2c2c !important;
+    transform: translateY(-2px);
+}
+
+#btnCancelar {
+    background-color: #DC143C !important;
+    border-color: #DC143C !important;
+    color: white !important;
+    font-weight: 700;
+    transition: all 0.3s ease;
+}
+
+#btnCancelar:hover {
+    background-color: #b01032 !important;
+    transform: translateY(-2px);
+}
+
+/* =========================================== */
+/* CALENDÁRIO */
+/* =========================================== */
+
+#calendar {
+    margin-top: 10px;
+    min-height: 600px !important;
+    background: white;
+    border-radius: 12px;
+    padding: 15px;
+}
+
+.fc-toolbar-title {
+    color: var(--stamp-dark);
+    font-weight: 700;
+    font-size: 1.4em !important;
+}
+
+.fc-button {
+    background-color: var(--stamp-orange) !important;
+    border: none !important;
+    color: white !important;
+    font-weight: 600;
+    padding: 8px 16px !important;
+    border-radius: 8px !important;
+    transition: all 0.3s ease;
+}
+
+.fc-button:hover {
+    background-color: #d97706 !important;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 10px rgba(242, 138, 30, 0.3);
+}
+
+.fc-daygrid-day-number {
+    color: var(--stamp-dark);
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.fc-col-header-cell-cushion {
+    color: var(--stamp-orange) !important;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.fc-day-today {
+    background-color: rgba(242, 138, 30, 0.1) !important;
+    border: 2px solid var(--stamp-orange) !important;
+}
+
+.fc-event {
+    border-radius: 8px !important;
+    padding: 4px 8px !important;
+    font-size: 12px !important;
+    font-weight: 600 !important;
+    cursor: pointer;
+    border: none !important;
+    transition: all 0.2s ease;
+}
+
+.fc-event:hover {
+    transform: scale(1.02);
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+}
+
+.fc-day-past {
+    background-color: rgba(0, 0, 0, 0.02) !important;
+}
+
+.dia-selecionado {
+    background-color: rgba(242, 138, 30, 0.2) !important;
+    border: 2px solid var(--stamp-orange) !important;
+}
+
+/* =========================================== */
+/* CORES DAS SALAS */
+/* =========================================== */
+
+.fc-event[data-sala="Sala Progressiva"] {
+    background-color: #F28A1E !important;
+}
+
+.fc-event[data-sala="Sala War Room"] {
+    background-color: #1E3A5F !important;
+}
+
+.fc-event[data-sala="Sala Tandem"] {
+    background-color: #5F6B3A !important;
+}
+
+/* =========================================== */
+/* CARDS E FORMULÁRIOS */
+/* =========================================== */
+
+.card {
+    border-radius: 16px !important;
+    border: none;
+    transition: all 0.3s ease;
+}
+
+.card:hover {
+    box-shadow: 0 8px 25px rgba(0,0,0,0.1) !important;
+}
+
+.form-control {
+    border: 2px solid #e9ecef;
+    border-radius: 10px;
+    padding: 10px 15px;
+    transition: all 0.3s ease;
+}
+
+.form-control:focus {
+    border-color: var(--stamp-orange);
+    box-shadow: 0 0 0 0.2rem rgba(242, 138, 30, 0.25);
+}
+
+.form-label {
+    color: var(--stamp-dark);
+    margin-bottom: 5px;
+    font-size: 0.95rem;
+}
+
+/* =========================================== */
+/* MODAIS */
+/* =========================================== */
+
+.modal-content {
+    border-radius: 20px !important;
+    border: none;
+    overflow: hidden;
+}
+
+.modal-header {
+    padding: 15px 20px;
+}
+
+.modal-body {
+    padding: 25px;
+}
+
+.modal-footer {
+    padding: 15px 25px;
+    border-top: 1px solid #eee;
+}
+
+/* =========================================== */
+/* RESPONSIVIDADE - CELULAR/TABLET */
+/* =========================================== */
+
+@media (max-width: 768px) {
+    .container {
+        padding-left: 15px;
+        padding-right: 15px;
+    }
+    
+    .header-stampway .row {
+        display: flex;
+        align-items: center;
+    }
+    
+    .header-logo {
+        height: 35px !important;
+    }
+    
+    .header-stampway h2 {
+        font-size: 1.2rem !important;
+        letter-spacing: 1px !important;
+    }
+    
+    .header-stampway .text-end {
+        font-size: 0.85rem;
+    }
+    
+    .header-stampway .btn {
+        padding: 4px 12px !important;
+        font-size: 0.8rem;
+    }
+    
+    #calendar {
+        min-height: 450px !important;
+        padding: 10px;
+    }
+    
+    .fc-header-toolbar {
+        flex-direction: column;
+        gap: 10px;
+    }
+    
+    .fc-toolbar-chunk {
+        display: flex;
+        justify-content: center;
+        width: 100%;
+    }
+    
+    .fc-toolbar-title {
+        font-size: 1.2em !important;
+    }
+    
+    .fc-button {
+        padding: 6px 12px !important;
+        font-size: 0.9rem !important;
+    }
+    
+    .fc-daygrid-day-number {
+        font-size: 0.9rem !important;
+    }
+    
+    .fc-event {
+        font-size: 10px !important;
+        padding: 2px 4px !important;
+    }
+}
+
+@media (max-width: 480px) {
+    .header-logo {
+        height: 28px !important;
+    }
+    
+    .header-stampway h2 {
+        font-size: 1rem !important;
+    }
+    
+    .header-stampway .text-end {
+        font-size: 0.75rem;
+    }
+    
+    .fc-daygrid-day-number {
+        font-size: 0.8rem !important;
+    }
+    
+    .fc-col-header-cell-cushion {
+        font-size: 0.8rem !important;
+    }
+}

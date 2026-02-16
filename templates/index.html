@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>Stampway • Reserva de Salas</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.8/index.global.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body class="bg-light">
+
+    <!-- =========================================== -->
+    <!-- CABEÇALHO: LOGO ESQUERDA | TÍTULO CENTRO | USUÁRIO DIREITA -->
+    <!-- =========================================== -->
+    <div class="header-stampway py-3 mb-4">
+        <div class="container">
+            <div class="row align-items-center">
+                
+                <!-- COLUNA ESQUERDA - LOGO (COR ORIGINAL) -->
+                <div class="col-md-3 col-4">
+                    <img src="{{ url_for('static', filename='Stampway - Logo (fundo transparente).png') }}" 
+                         alt="Stampway" 
+                         class="header-logo"
+                         style="height: 45px; width: auto; display: block;">
+                </div>
+                
+                <!-- COLUNA CENTRO - TÍTULO -->
+                <div class="col-md-6 col-4 text-center">
+                    <h2 class="text-white mb-0" style="font-size: 1.8rem; font-weight: 700; letter-spacing: 2px; text-shadow: 2px 2px 4px rgba(0,0,0,0.2);">
+                        Reserva de Salas
+                    </h2>
+                </div>
+                
+                <!-- COLUNA DIREITA - USUÁRIO E BOTÃO SAIR -->
+                <div class="col-md-3 col-4 text-end">
+                    <span class="text-white me-2 d-inline-block" style="font-size: 1rem; font-weight: 500;">
+                        👤 {{ usuario_nome or usuario_email }}
+                    </span>
+                    <a href="/logout" class="btn btn-sm btn-outline-light px-3 py-1" 
+                       style="border-radius: 25px; font-weight: 600; border-width: 2px; transition: all 0.3s ease;">
+                        Sair
+                    </a>
+                </div>
+                
+            </div>
+        </div>
+    </div>
+
+    <!-- CONTEÚDO PRINCIPAL -->
+    <div class="container">
+
+        <!-- FILTRO POR SALA -->
+        <div class="row mb-4">
+            <div class="col-md-12">
+                <div class="card shadow-sm border-0">
+                    <div class="card-body">
+                        <h5 class="card-title" style="color: var(--stamp-dark); font-weight: 700;">🔍 Filtrar por Sala</h5>
+                        <div class="row">
+                            <div class="col-md-8">
+                                <select id="filtroSala" class="form-control">
+                                    <option value="">🔲 Nenhuma (calendário limpo)</option>
+                                    <option value="Sala Progressiva">🟠 Sala Progressiva</option>
+                                    <option value="Sala War Room">🔵 Sala War Room</option>
+                                    <option value="Sala Tandem">🟢 Sala Tandem</option>
+                                </select>
+                                <small class="text-muted">Selecione uma sala para ver as reservas</small>
+                            </div>
+                            <div class="col-md-4">
+                                <button id="btnFiltrar" class="btn btn-stampway w-100">Filtrar</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- NOVA RESERVA E CALENDÁRIO -->
+        <div class="row">
+            <!-- FORMULÁRIO DE RESERVA -->
+            <div class="col-md-4 mb-4">
+                <div class="card shadow-sm border-0">
+                    <div class="card-body">
+                        <h4 class="card-title mb-4" style="color: var(--stamp-dark); font-weight: 700;">📅 Nova Reserva</h4>
+                        
+                        <div class="alert alert-info mb-4" style="border-radius: 12px; border-left: 5px solid var(--stamp-orange);">
+                            <small>✅ Reservando como: <strong>{{ usuario_email }}</strong></small>
+                        </div>
+
+                        <form id="formReserva">
+                            <div class="mb-3">
+                                <label class="form-label fw-bold">Sala:</label>
+                                <select name="sala" class="form-control" required>
+                                    <option value="Sala Progressiva">🟠 Sala Progressiva</option>
+                                    <option value="Sala War Room">🔵 Sala War Room</option>
+                                    <option value="Sala Tandem">🟢 Sala Tandem</option>
+                                </select>
+                            </div>
+
+                            <div class="mb-3">
+                                <label class="form-label fw-bold">Dia:</label>
+                                <input type="date" name="data" class="form-control" required id="inputData">
+                            </div>
+
+                            <div class="row">
+                                <div class="col-6 mb-3">
+                                    <label class="form-label fw-bold">Início:</label>
+                                    <input type="time" name="hora_inicio" class="form-control" required>
+                                </div>
+                                <div class="col-6 mb-3">
+                                    <label class="form-label fw-bold">Fim:</label>
+                                    <input type="time" name="hora_fim" class="form-control" required>
+                                </div>
+                            </div>
+
+                            <div class="mb-4">
+                                <label class="form-label fw-bold">Assunto:</label>
+                                <input type="text" name="assunto" class="form-control" required placeholder="Digite o assunto da reunião">
+                            </div>
+
+                            <button class="btn btn-stampway w-100 py-2" style="border-radius: 12px; font-weight: 700;">
+                                📌 Confirmar Reserva
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CALENDÁRIO -->
+            <div class="col-md-8">
+                <div class="card shadow-sm border-0">
+                    <div class="card-body">
+                        <div id="calendar"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL VISUALIZAÇÃO DE EVENTO -->
+    <div class="modal fade" id="modalEvento" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header" style="background-color: var(--stamp-dark); color: white;">
+                    <h5 class="modal-title" id="modalTitulo"></h5>
+                    <button class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="p-3">
+                        <p class="mb-3"><strong>📍 Sala:</strong> <span id="modalSala" class="ms-2"></span></p>
+                        <p class="mb-3"><strong>📅 Data:</strong> <span id="modalData" class="ms-2"></span></p>
+                        <p class="mb-3"><strong>⏰ Horário:</strong> <span id="modalHorario" class="ms-2"></span></p>
+                        <p class="mb-3"><strong>👤 Responsável:</strong> <span id="modalEmail" class="ms-2"></span></p>
+                        <p class="mb-3"><strong>📌 Assunto:</strong> <span id="modalAssunto" class="ms-2"></span></p>
+                        
+                        <div id="donoReserva" style="display: none;">
+                            <hr>
+                            <div class="alert alert-warning d-flex align-items-center" style="border-radius: 12px;">
+                                <span style="font-size: 1.2rem; margin-right: 10px;">⚠️</span>
+                                <span>Você é o responsável por esta reserva</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button id="btnEditar" class="btn btn-edit px-4" style="display: none; border-radius: 25px;">✏️ Editar</button>
+                    <button id="btnCancelar" class="btn btn-danger px-4" style="display: none; border-radius: 25px;">🗑️ Cancelar</button>
+                    <button id="btnEmail" class="btn btn-stampway px-4" style="border-radius: 25px;">📧 Enviar Convite</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL EDIÇÃO DE RESERVA -->
+    <div class="modal fade" id="modalEditar" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header" style="background-color: var(--stamp-dark); color: white;">
+                    <h5 class="modal-title">✏️ Editar Reserva</h5>
+                    <button class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <input type="hidden" id="editId">
+
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">Sala:</label>
+                        <select id="editSala" class="form-control">
+                            <option value="Sala Progressiva">🟠 Sala Progressiva</option>
+                            <option value="Sala War Room">🔵 Sala War Room</option>
+                            <option value="Sala Tandem">🟢 Sala Tandem</option>
+                        </select>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">Dia:</label>
+                        <input type="date" id="editData" class="form-control">
+                    </div>
+
+                    <div class="row">
+                        <div class="col-6 mb-3">
+                            <label class="form-label fw-bold">Início:</label>
+                            <input type="time" id="editInicio" class="form-control">
+                        </div>
+                        <div class="col-6 mb-3">
+                            <label class="form-label fw-bold">Fim:</label>
+                            <input type="time" id="editFim" class="form-control">
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">Assunto:</label>
+                        <input type="text" id="editAssunto" class="form-control">
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button id="btnSalvarEdicao" class="btn btn-stampway px-4" style="border-radius: 25px;">💾 Salvar Alterações</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.8/index.global.min.js"></script>
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+    
+    <script>
+        const USUARIO_EMAIL = "{{ usuario_email }}";
+    </script>
+</body>
+</html>
